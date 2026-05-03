@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id="product1" class="org.rambabu.springcore.Product">
+        <property name="productId" value="1"></property>
+        <property name="productName" value="Re'equil Sunscreen"></property>
+        <property name="price" value="307"></property>
+        <property name="category" value="Skin Care"></property>
+    </bean>
+
+    <bean id="cart1" class="org.rambabu.springcore.Cart">
+        <property name="cartId" value="1"></property>
+        <property name="totalValue" value="297"></property>
+        <property name="discountCode" value="GET10"></property>
+        <property name="productList" >
+            <list>
+                <ref bean="product1"></ref>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="address1" class="org.rambabu.springcore.Address">
+        <property name="street" value="Besides TCS Adibatla"></property>
+        <property name="city" value="Adibatla"></property>
+        <property name="state" value="Telangana"></property>
+        <property name="zipCode" value="501510"></property>
+    </bean>
+
+    <bean id="order1" class="org.rambabu.springcore.Order">
+        <property name="orderId" value="1"></property>
+        <property name="cart" ref="cart1"></property>
+        <property name="address" ref="address1"></property>
+        <property name="isPaid" value="true"></property>
+    </bean>
+
+</beans>
